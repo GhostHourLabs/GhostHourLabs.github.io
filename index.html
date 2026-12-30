@@ -47,6 +47,17 @@ footer b{color:var(--mag)}
 .glitch{animation:gl 7s infinite}
 @keyframes gl{0%,92%,100%{transform:none}93%{transform:translate(2px,-1px)}95%{transform:translate(-3px,1px)}97%{transform:translate(1px,0)}}
 </style>
+<script>
+/* The room is the front door. This page is the plain list, for browsers without 3D or for ?list. */
+(function(){
+  var room="/asterisk-ctf-lab/practice/den/", root=document.documentElement;
+  if(/[?&]list\b/.test(location.search))return;
+  try{if(!document.createElement("canvas").getContext("webgl2"))return}catch(e){return}
+  root.style.visibility="hidden";
+  var show=function(){root.style.visibility=""}, t=setTimeout(show,2500);
+  fetch(room,{method:"HEAD"}).then(function(x){if(x.ok)location.replace(room);else{clearTimeout(t);show()}},show);
+})();
+</script>
 </head>
 <body>
 <canvas id="staticbg"></canvas>
@@ -71,21 +82,23 @@ footer b{color:var(--mag)}
 </section>
 
 <h2>Capture the Flag</h2>
-<p class="lead">Every CTF lives in its own repository with its own range. Pick your poison.</p>
+<p class="lead">Every CTF is played on the screens in one room. Pick your poison, or <a href="/asterisk-ctf-lab/practice/den/" style="color:var(--cyan)">walk in and choose there</a>.</p>
 <div class="grid">
   <div class="card">
     <div><span class="tag">VoIP · Red Team</span></div>
     <h3>Asterisk PBX CTF</h3>
-    <p>Red-team VoIP capture-the-flag against a deliberately vulnerable Asterisk PBX. Recon the SIP service, read the CTI (AMI/ARI) signaling, crack SRTP by two paths — easy SDES, hard DTLS-SRTP MITM — and replay a signed message.</p>
-    <p class="meta">5 stages · browser practice range + real QEMU/CTFd scored lab · flags FLAG{...} (scored) / GHL{...} (practice)</p>
-    <a class="enter" href="/asterisk-ctf-lab/">Enter the PBX range →</a>
+    <p>Red-team capture-the-flag against a deliberately vulnerable phone system. Go straight for it, or start with nothing but a seat in the office network and work your way across.</p>
+    <p class="meta">5 stages, or 9 with assumed breach · browser practice + real QEMU/CTFd scored lab · flags FLAG{...}</p>
+    <a class="enter" href="/asterisk-ctf-lab/practice/den/?job=voice">Enter the room →</a>
+    <p class="meta">Also: <a href="/asterisk-ctf-lab/practice/den/?job=breach" style="color:var(--cyan)">assumed breach in the room</a> · <a href="/asterisk-ctf-lab/" style="color:var(--cyan)">about the lab, without 3D</a></p>
   </div>
   <div class="card">
     <div><span class="tag">Warm-up · Web/Crypto/Forensics</span></div>
     <h3>GhostHourSec Warm-Up CTF</h3>
-    <p>Nine browser challenges straight from GhostHourSec's lab: source-code secrets, Base64, ROT13, XOR, Vigenère, log forensics, PNG metadata, a JavaScript checker to reverse, and an OSINT riddle about the ghost himself.</p>
+    <p>Nine short challenges straight from GhostHourSec's lab: hidden notes, old ciphers, files that say more than they should, and a riddle about the ghost himself. Start here if this is your first time.</p>
     <p class="meta">9 challenges · 2 050 points · flags GHS{...} · score saved in your browser</p>
-    <a class="enter" href="/ghosthoursec-ctf/">Enter the warm-up range →</a>
+    <a class="enter" href="/asterisk-ctf-lab/practice/den/?job=warmup">Enter the room →</a>
+    <p class="meta">Also: <a href="/ghosthoursec-ctf/" style="color:var(--cyan)">as a page, without 3D</a> (in Swedish)</p>
   </div>
 </div>
 
